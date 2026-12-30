@@ -1,0 +1,1 @@
+export default{content:['./index.html','./src/**/*.jsx'],theme:{extend:{colors:{bg:'#0B0B0C',card:'#141417',ink:'#F4EFE6',mute:'#9C9890',tung:'#D9822B',line:'rgba(244,239,230,.12)'},fontFamily:{display:['"Bodoni Moda"','serif'],mono:['"IBM Plex Mono"','monospace'],sans:['"Instrument Sans"','sans-serif']}}}}
