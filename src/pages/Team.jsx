@@ -2,11 +2,15 @@ import {useState} from 'react'
 import {Link} from 'react-router-dom'
 import {team,projects,contact as c} from '../data/site'
 import {pic,shots} from '../data/media'
+import {founder} from '../data/founder'
 import {Drawer} from '../components/ui'
 const people=Object.values(team).flat()
+function Founder(){return <section className="bg-card border-b border-line"><div className="wrap py-20 md:py-32 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center"><div className="group relative overflow-hidden aspect-[4/5]"><img src={founder.photo} alt={founder.name} className="w-full h-full object-cover object-top sepia-[.3] group-hover:sepia-0 group-hover:scale-105 transition duration-[1500ms]"/><div className="absolute inset-4 border border-ink/30 group-hover:border-tung transition-colors"/></div>
+ <div><p className="text-tung text-lg">{founder.role}</p><h2 data-r className="text-6xl md:text-8xl my-5">{founder.name}</h2><p className="text-mute md:text-lg max-w-md">{founder.about[0]}</p><p className="font-display text-4xl text-tung mt-6">{founder.years} years of experience</p><a className="block font-display text-3xl my-8 hover:text-tung" href={'tel:'+founder.tel}>{founder.phone}</a><div className="flex flex-wrap gap-3"><Link to="/journey" className="btn bg-tung text-bg border-tung">View journey</Link><a className="btn" href={founder.wa} target="_blank" rel="noreferrer">WhatsApp</a></div></div></div></section>}
 const crafts=[['Direction','Script to shot division and performance.',3],['Camera','Framing, lensing and light.',1],['Production','Schedule, permits, crew and unit care.',2],['Post-production','Edit, sound, grade and delivery.',4]]
 export default function Team(){const [m,setM]=useState(null)
  return <><header className="relative min-h-[100svh] flex items-end overflow-hidden bg-black">{[3,6,2].map((n,i)=><img key={n} src={pic(shots[n])} alt="" className="slide" style={{animationDelay:i*6+'s'}}/>)}<div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/50 to-black/40"/><div className="relative wrap w-full pb-12 pt-32"><h1 data-r className="text-[14vw] md:text-[8vw] max-w-[11ch]">The people behind the frame</h1><p className="max-w-md md:text-lg mt-5">The writers, directors and producers of the Uneer slate.</p></div></header>
+ <Founder/>
  {people.map((p,i)=>{const films=projects.filter(x=>p.credits.includes(x.title))
   return <section key={p.name} className="wrap py-20 md:py-32 border-b border-line grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
    <button onClick={()=>setM(p)} aria-label={'Open profile of '+p.name} className={'scene-card group relative aspect-[4/5] overflow-hidden bg-card '+(i%2?'lg:order-2':'')}>

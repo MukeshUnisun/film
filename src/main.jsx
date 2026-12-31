@@ -1,3 +1,4 @@
+import Journey from './pages/Journey'
 import Footer from './components/Footer'
 import {createRoot} from 'react-dom/client'
 import {useEffect,useLayoutEffect,useRef,useState} from 'react'
@@ -22,6 +23,6 @@ function App(){const [menu,setMenu]=useState(false);const {pathname}=useLocation
    <Link to="/" className="flex items-center gap-3 font-display tracking-[.3em]"><img src="/m/mark.webp" alt="" className="w-9 h-9"/>UNEER</Link>
    <button className="md:hidden btn !py-2" aria-expanded={menu} aria-controls="menu" onClick={()=>setMenu(!menu)}>{menu?'Close':'Menu'}</button>
    <div id="menu" className={(menu?'flex':'hidden')+' md:flex w-full md:w-auto flex-col md:flex-row md:gap-8 text-lg md:text-sm'}>{['projects','team','locations','services','contact'].map(n=><NavLink key={n} to={'/'+n} className={({isActive})=>'capitalize py-3 md:py-2 border-t md:border-0 border-line '+(isActive?'text-tung':'text-mute hover:text-ink')}>{n}</NavLink>)}</div><Link to="/contact" className="hidden lg:inline-block bg-tung text-bg px-5 py-2.5 text-sm">Plan your shoot</Link></div></nav>
-  <main id="main" className="min-h-screen"><Routes><Route path="/" element={<Home/>}/><Route path="/projects" element={<Projects/>}/><Route path="/team" element={<Team/>}/><Route path="/locations" element={<Locations/>}/><Route path="/services" element={<Services/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<Home/>}/></Routes></main>
+  <main id="main" className="min-h-screen"><Routes><Route path="/" element={<Home/>}/><Route path="/projects" element={<Projects/>}/><Route path="/team" element={<Team/>}/><Route path="/locations" element={<Locations/>}/><Route path="/services" element={<Services/>}/><Route path="/journey" element={<Journey/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<Home/>}/></Routes></main>
   <Footer onTop={()=>lenis.current?lenis.current.scrollTo(0):scrollTo(0,0)}/></>}
 createRoot(document.getElementById('root')).render(<BrowserRouter><App/></BrowserRouter>)

@@ -22,3 +22,24 @@ Palolem beach|Palolem_Beach|Goa|2|15.010|74.023
 Phewa lake, Nepal|Phewa_Lake|International|2|28.215|83.945
 Angkor Wat, Cambodia|Angkor_Wat|International|1|13.412|103.867
 Dubai Marina, UAE|Dubai_Marina|International|4|25.080|55.140`.split('\n').map(r=>{const [name,wiki,region,t,lat,lon]=r.split('|');return{name,wiki,region,type:types[t],light:light[t],lat,lon}})
+// Uneer ki apni location photos: Rajasthan mein sabse upar
+locations.unshift(...`10|Chambal ravines, wide view|3|Chambal
+12|Chambal ravine ridges|3|Chambal
+44|Chambal river and cliffs|2|Chambal
+35|Red sandstone palace, Dholpur|0|Dholpur
+34|Palace on the water, Dholpur|2|Dholpur
+52|Circular stepwell, Dholpur|1|Dholpur
+55|Stepwell corridor, Dholpur|1|Dholpur
+40|Carved sandstone facade, Dholpur|0|Dholpur
+46|Chambal bridges|4|Chambal
+79|Water tower on the Chambal|4|Chambal
+70|Chambal badlands|3|Chambal
+19|Sandstone mahal, Dholpur|0|Dholpur
+25|Stepped baoli, Dholpur|1|Dholpur
+28|Clock tower, Dholpur|4|Dholpur
+4|Old gateway, Dholpur|1|Dholpur
+61|Fort bastion, Dholpur|1|Dholpur
+5|Ruined courtyard, Dholpur|1|Dholpur
+24|Temple tank, Dholpur|2|Dholpur
+65|Misty lakeshore, Dholpur|2|Dholpur
+49|Rocky waterfall, Dholpur|3|Dholpur`.split('\n').map(r=>{const [n,name,t,area]=r.split('|');return{name,region:'Rajasthan',type:types[t],light:light[t],photo:`/m/loc/${n}.webp`,area,lat:area==='Dholpur'?'26.70':'26.65',lon:'77.89'}}))

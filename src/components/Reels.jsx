@@ -1,0 +1,8 @@
+import {useEffect,useRef,useState} from 'react'
+const reels=[[6,'Ravine badlands'],[0,'Red sandstone pavilion'],[1,'Two-storey sandstone palace'],[8,'Palace gateway'],[7,'Carved pillar hall'],[2,'Ravine trench'],[4,'Chambal ravine ridges'],[5,'Ravine basin'],[9,'Arched colonial building']]
+export default function Reels(){const [a,setA]=useState(0),v=useRef(),[n,title]=reels[a]
+ useEffect(()=>{const el=v.current,calm=matchMedia('(prefers-reduced-motion: reduce)').matches
+  const o=new IntersectionObserver(([e])=>{if(e.isIntersecting&&!calm)el.play().catch(()=>{});else el.pause()},{threshold:.4});o.observe(el);return()=>o.disconnect()},[a])
+ return <section className="bg-black py-20 md:py-28"><div className="wrap"><h2 data-r className="text-4xl md:text-6xl">Location reels</h2><p className="text-mute mt-4 mb-10">Recce footage from our own shooting spots.</p>
+  <div className="holes"/><div className="relative bg-card"><video key={n} ref={v} src={`/v/${n}.mp4`} poster={`/v/${n}.jpg`} muted loop playsInline controls preload="none" className="rise w-full aspect-video object-contain"/></div><div className="holes"/><p className="font-display text-2xl md:text-4xl my-5" aria-live="polite">{title}</p>
+  <div className="flex gap-3 overflow-x-auto pb-3 snap-x" data-lenis-prevent-touch>{reels.map(([id,t],i)=><button key={id} onClick={()=>setA(i)} aria-pressed={a===i} aria-label={'Play '+t} className={'snap-start shrink-0 w-40 md:w-56 border-2 text-left '+(a===i?'border-tung':'border-transparent')}><img src={`/v/${id}.jpg`} alt="" loading="lazy" className={'aspect-video w-full object-cover transition '+(a===i?'':'brightness-50 hover:brightness-100')}/><span className="block text-xs p-2 text-mute">{t}</span></button>)}</div></div></section>}
