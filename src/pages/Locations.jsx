@@ -4,7 +4,7 @@ import {locations,regions,types} from '../data/locations'
 import Photo,{usePhoto} from '../components/Photo'
 import Reels from '../components/Reels'
 import {Drawer,Row} from '../components/ui'
-const heroes=['Chambal ravines, wide view','Red sandstone palace, Dholpur','Chambal river and cliffs','Circular stepwell, Dholpur'].map(n=>locations.find(l=>l.name===n))
+const heroes=['Chambal ravines, wide view','Machkund red sandstone palace','Chambal river and cliffs','Mahal ki bawadi, Dholpur'].map(n=>locations.find(l=>l.name===n))
 function Credit({l}){const p=usePhoto(l);if(!p?.full)return null
  const file=p.full.split('/').pop()
  return <a className="text-xs text-mute underline" target="_blank" rel="noreferrer" href={'https://commons.wikimedia.org/wiki/File:'+file}>Photo credit and licence</a>}
